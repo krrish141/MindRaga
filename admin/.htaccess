@@ -1,0 +1,11 @@
+# Enable URL rewriting
+RewriteEngine On
+
+# Remove .php extension
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^([^/]+)$ $1.php [L]
+
+# Optional: force lowercase URLs (good for SEO)
+# RewriteMap lc int:tolower
+# RewriteRule (.*) ${lc:$1} [R=301,L]
